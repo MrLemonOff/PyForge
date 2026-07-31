@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PyForge — Learn Python by Building</title>
+<meta name="description" content="PyForge: an interactive, gamified way to learn Python from zero to professional, entirely in your browser." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" defer></script>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js" defer></script>
+
+<link rel="stylesheet" href="css/styles.css" />
+<link rel="stylesheet" href="css/editor.css" />
+<link rel="stylesheet" href="css/animations.css" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF6B35'/%3E%3Cstop offset='1' stop-color='%23FF3D7F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='%230B0E17'/%3E%3Cpath d='M30 70 L50 25 L70 70 M38 55 H62' stroke='url(%23g)' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<div id="app-shell" class="app-shell">
+
+  <nav class="sidenav" id="sidenav" aria-label="Primary navigation">
+    <div class="sidenav-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 100 100" width="30" height="30">
+          <path d="M30 70 L50 25 L70 70 M38 55 H62" stroke="url(#brandGrad)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs><linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B35"/><stop offset="1" stop-color="#FF3D7F"/></linearGradient></defs>
+        </svg>
+      </span>
+      <span class="brand-name">PyForge</span>
+    </div>
+
+    <div class="sidenav-links" id="sidenavLinks">
+      <a href="#/home" class="nav-item" data-route="home"><i data-lucide="flame"></i><span>Home</span></a>
+      <a href="#/map" class="nav-item" data-route="map"><i data-lucide="hexagon"></i><span>Forge Path</span></a>
+      <a href="#/sandbox" class="nav-item" data-route="sandbox"><i data-lucide="terminal-square"></i><span>Sandbox</span></a>
+      <a href="#/library" class="nav-item" data-route="library"><i data-lucide="library-big"></i><span>Library</span></a>
+      <a href="#/achievements" class="nav-item" data-route="achievements"><i data-lucide="award"></i><span>Medallions</span></a>
+      <a href="#/stats" class="nav-item" data-route="stats"><i data-lucide="bar-chart-3"></i><span>Statistics</span></a>
+      <a href="#/profile" class="nav-item" data-route="profile"><i data-lucide="user-circle-2"></i><span>Profile</span></a>
+      <a href="#/settings" class="nav-item" data-route="settings"><i data-lucide="settings"></i><span>Settings</span></a>
+    </div>
+
+    <div class="sidenav-footer">
+      <div class="streak-pill" id="sidenavStreak" title="Daily flame streak">
+        <i data-lucide="flame"></i>
+        <span id="sidenavStreakCount">0</span>
+      </div>
+    </div>
+  </nav>
+
+  <header class="topbar" id="topbar">
+    <button class="icon-btn" id="mobileNavToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidenav">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="topbar-brand">
+      <svg viewBox="0 0 100 100" width="22" height="22"><path d="M30 70 L50 25 L70 70 M38 55 H62" stroke="url(#brandGrad2)" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="brandGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6B35"/><stop offset="1" stop-color="#FF3D7F"/></linearGradient></defs></svg>
+      <span>PyForge</span>
+    </div>
+    <button class="icon-btn" id="topbarSearchBtn" aria-label="Search lessons"><i data-lucide="search"></i></button>
+  </header>
+  <div class="sidenav-scrim" id="sidenavScrim"></div>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div id="view-root" class="view-root" aria-live="polite">
+
+    </div>
+  </main>
+
+</div>
+
+<div id="toast-stack" class="toast-stack" aria-live="assertive" aria-atomic="true"></div>
+<div id="modal-root" class="modal-root"></div>
+<canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+<div id="xp-fx-layer" class="xp-fx-layer" aria-hidden="true"></div>
+
+<div id="global-search-modal" class="search-modal" hidden>
+  <div class="search-modal-panel glass-panel">
+    <div class="search-modal-input-row">
+      <i data-lucide="search"></i>
+      <input type="text" id="globalSearchInput" placeholder="Search lessons, topics, cheat sheets…" autocomplete="off" />
+      <kbd>Esc</kbd>
+    </div>
+    <div id="globalSearchResults" class="search-modal-results"></div>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/achievements.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/content/world1.js"></script>
+<script src="js/content/world2.js"></script>
+<script src="js/content/world3.js"></script>
+<script src="js/content/world4.js"></script>
+<script src="js/content/world5.js"></script>
+<script src="js/content/world6.js"></script>
+<script src="js/content/world7.js"></script>
+<script src="js/content/world8.js"></script>
+<script src="js/content/world9.js"></script>
+<script src="js/content/world10.js"></script>
+<script src="js/content/world11.js"></script>
+<script src="js/content/world12.js"></script>
+<script src="js/content/world13.js"></script>
+<script src="js/content/world14.js"></script>
+<script src="js/content/world15.js"></script>
+<script src="js/content/cheatsheets.js"></script>
+<script src="js/content/flashcards.js"></script>
+<script src="js/content/quizbank.js"></script>
+<script src="js/course.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/pages-secondary.js"></script>
+<script src="js/router.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

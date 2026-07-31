@@ -1,0 +1,109 @@
+.pf-editor {
+  display: flex; flex-direction: column; border-radius: var(--r-lg); overflow: hidden;
+  border: 1px solid var(--border-soft); background: #0d1117; box-shadow: var(--shadow-md);
+  height: auto;
+}
+.pf-editor.fullscreen {
+  position: fixed; inset: 16px; z-index: 7000; height: auto !important; box-shadow: var(--shadow-lg);
+}
+
+.pf-editor-titlebar {
+  display: flex; align-items: center; justify-content: space-between; padding: 10px 14px;
+  background: #11161f; border-bottom: 1px solid #1e2531; flex-shrink: 0; user-select: none;
+}
+.pf-editor-dots { display: flex; gap: 7px; }
+.pf-editor-dots span { width: 11px; height: 11px; border-radius: 50%; }
+.pf-editor-dots span:nth-child(1) { background: #ff5f56; }
+.pf-editor-dots span:nth-child(2) { background: #ffbd2e; }
+.pf-editor-dots span:nth-child(3) { background: #27c93f; }
+.pf-editor-filename { font-family: var(--font-mono); font-size: 0.78rem; color: #7b8496; display: flex; align-items: center; gap: 6px; }
+.pf-editor-titlebar-actions { display: flex; align-items: center; gap: 4px; }
+.pf-editor-btn {
+  display: inline-flex; align-items: center; gap: 5px; background: transparent; border: none; color: #8b93a7;
+  padding: 6px 9px; border-radius: var(--r-sm); font-size: 0.76rem; font-weight: 600; transition: background var(--dur-fast), color var(--dur-fast);
+}
+.pf-editor-btn:hover { background: rgba(255,255,255,0.07); color: #fff; }
+.pf-editor-btn svg, .pf-editor-btn i { width: 14px; height: 14px; }
+.pf-editor-btn.run-btn { background: var(--grad-molten); color: #fff; padding: 7px 14px; }
+.pf-editor-btn.run-btn:hover { filter: brightness(1.08); }
+.pf-editor-btn.run-btn:disabled { opacity: 0.6; }
+
+.pf-editor-body { display: flex; flex: 0 0 auto; min-height: 0; position: relative; }
+.pf-editor-gutter {
+  flex-shrink: 0; padding: 14px 10px 14px 16px; text-align: right; font-family: var(--font-mono);
+  font-size: 0.86rem; line-height: 1.6; color: #4a5262; background: #0d1117; user-select: none;
+  border-right: 1px solid #1a202c;
+}
+.pf-editor-code-wrap { position: relative; flex: 1; overflow: auto; }
+.pf-editor-highlight, .pf-editor-textarea {
+  margin: 0; padding: 14px 16px; font-family: var(--font-mono); font-size: 0.86rem; line-height: 1.6;
+  white-space: pre; tab-size: 4; min-height: 100%; width: 100%;
+}
+.pf-editor-highlight {
+  position: absolute; inset: 0; pointer-events: none; color: #d6deeb; z-index: 1;
+}
+.pf-editor-textarea {
+  position: relative; z-index: 2; background: transparent; border: none; color: transparent;
+  caret-color: #f5f6fb; resize: none; overflow: hidden; outline: none; -webkit-text-fill-color: transparent;
+}
+.pf-editor-textarea::selection { background: rgba(53,208,255,0.28); -webkit-text-fill-color: transparent; }
+
+.pf-editor-console {
+  flex-shrink: 0; border-top: 1px solid #1e2531; background: #0b0f16; max-height: 220px; overflow-y: auto;
+  font-family: var(--font-mono); font-size: 0.83rem;
+}
+.pf-editor-console-head {
+  display: flex; align-items: center; justify-content: space-between; padding: 8px 14px;
+  color: #7b8496; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700;
+  border-bottom: 1px solid #161c26; position: sticky; top: 0; background: #0b0f16;
+}
+.pf-editor-console-body { padding: 12px 14px; white-space: pre-wrap; word-break: break-word; color: #cbd3e3; min-height: 40px; }
+.pf-editor-console-body .out-line { color: #d6deeb; }
+.pf-editor-console-body .err-line { color: #ff6b81; }
+.pf-editor-console-body .sys-line { color: #6c7691; font-style: italic; }
+.pf-editor-console-empty { color: #4a5262; }
+.pf-editor-exec-time { font-family: var(--font-mono); font-size: 0.72rem; color: #59d99a; display: flex; align-items: center; gap: 4px; }
+
+.pf-editor-loading { display: flex; align-items: center; gap: 10px; padding: 16px; color: #8b93a7; font-size: 0.82rem; }
+
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #5c6577; font-style: italic; }
+.token.keyword, .token.builtin { color: #ff7b9c; font-weight: 500; }
+.token.string, .token.char { color: #a8d97b; }
+.token.number, .token.boolean { color: #ffb86b; }
+.token.function { color: #6ee2ff; }
+.token.class-name { color: #ffd580; }
+.token.operator, .token.punctuation { color: #9aa5bf; }
+.token.decorator, .token.property { color: #d19cff; }
+.token.parameter { color: #d6deeb; }
+.token.self, .token.important { color: #ff9a5c; }
+
+.code-block-static { color: #d6deeb; background: #0d1117; }
+
+.pf-editor-gutter .error-line-num { color: var(--danger); font-weight: 700; }
+
+@media (max-width: 720px) {
+  .pf-editor .hide-mobile { display: none; }
+  .pf-editor-titlebar { flex-wrap: wrap; gap: 8px; }
+}
+
+.pf-editor--light { background: #fbfbfc; }
+.pf-editor--light .pf-editor-titlebar { background: #f1f2f6; border-bottom-color: #e2e4ec; }
+.pf-editor--light .pf-editor-filename { color: #6b7280; }
+.pf-editor--light .pf-editor-btn { color: #4b5566; }
+.pf-editor--light .pf-editor-btn:hover { background: rgba(0,0,0,0.06); color: #1a1d29; }
+.pf-editor--light .pf-editor-gutter { background: #fbfbfc; color: #a3aac1; border-right-color: #e9eaf2; }
+.pf-editor--light .pf-editor-highlight { color: #1f2430; }
+.pf-editor--light .pf-editor-textarea { caret-color: #1f2430; }
+.pf-editor--light .pf-editor-console { background: #f6f7fa; border-top-color: #e9eaf2; }
+.pf-editor--light .pf-editor-console-head { background: #f6f7fa; color: #6b7280; border-bottom-color: #e9eaf2; }
+.pf-editor--light .pf-editor-console-body { color: #2a2f3d; }
+.pf-editor--light .pf-editor-console-body .out-line { color: #1f2430; }
+.pf-editor--light .pf-editor-console-empty { color: #a3aac1; }
+.pf-editor--light .token.comment { color: #8b93a7; }
+.pf-editor--light .token.keyword, .pf-editor--light .token.builtin { color: #c2185b; }
+.pf-editor--light .token.string, .pf-editor--light .token.char { color: #2e7d32; }
+.pf-editor--light .token.number, .pf-editor--light .token.boolean { color: #b45309; }
+.pf-editor--light .token.function { color: #0369a1; }
+.pf-editor--light .token.class-name { color: #92400e; }
+.pf-editor--light .token.operator, .pf-editor--light .token.punctuation { color: #4b5566; }
+.pf-editor--light .token.decorator, .pf-editor--light .token.property { color: #7c3aed; }
